@@ -201,7 +201,7 @@ powershell.exe -NoProfile -File tests\precompact-state.Tests.ps1
 powershell.exe -NoProfile -File tests\postcompact-inject.Tests.ps1
 ```
 
-The fixtures in `tests\fixtures\precompact\` are synthetic transcripts. The tests assemble fake secrets at runtime, so no key-shaped string is in the repo. `-UpdateGolden` rewrites the expected files: review the diff. Speed checks allow 1 s above a measured `powershell.exe` startup baseline. They can fail on a heavily loaded machine.
+The fixtures in `tests\fixtures\precompact\` are synthetic transcripts. The tests assemble fake secrets at runtime, so no key-shaped string is in the repo. `-UpdateGolden` rewrites the expected files: review the diff. Speed checks allow 1.5 s above a measured `powershell.exe` startup baseline, or 5 s when `CI` is set: shared runners load .NET assemblies slowly. A heavily loaded machine can still fail one.
 
 ## License
 

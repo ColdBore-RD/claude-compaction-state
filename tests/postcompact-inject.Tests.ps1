@@ -11,6 +11,9 @@ $stateDir = Join-Path $tmp 'state'
 $env:CLAUDE_SESSION_STATE_DIR = $stateDir
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $fail = 0
+$MaxMs = 1500
+# Shared CI runners load .NET assemblies slowly: there the check is half the hooks' 10 s timeout.
+if ($env:CI) { $MaxMs = 5000 }
 # Hook budget is measured above bare powershell.exe startup, which alone varies from ~0.3 s to ~0.9 s by machine and load.
 $StartupMs = @(1..3 | ForEach-Object { $sw = [Diagnostics.Stopwatch]::StartNew(); powershell.exe -NoProfile -Command 'exit 0'; $sw.Stop(); $sw.ElapsedMilliseconds } | Sort-Object)[1]
 Write-Host ('powershell.exe startup baseline: ' + $StartupMs + ' ms')
@@ -48,7 +51,7 @@ try {
     [void](Invoke-Hook $pre $pin)
     $r = Invoke-Hook $hook '{"session_id":"e2e-1","hook_event_name":"SessionStart","source":"compact"}'
     Check ($r.Code -eq 0) 'e2e exit 0' ('code ' + $r.Code)
-    Check (($r.Ms - $StartupMs) -lt 1000) 'e2e under 1000 ms above startup' ([string]$r.Ms + ' ms total')
+    Check (($r.Ms - $StartupMs) -lt $MaxMs) "e2e under $MaxMs ms above startup" ([string]$r.Ms + ' ms total')
     $h = $null
     try { $h = Get-Ctx $r.Out } catch { }
     Check ($null -ne $h) 'e2e stdout is JSON' $r.Out

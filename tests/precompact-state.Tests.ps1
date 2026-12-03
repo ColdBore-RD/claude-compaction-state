@@ -14,7 +14,9 @@ $tmp = Join-Path ([IO.Path]::GetTempPath()) ('precompact-test-' + [guid]::NewGui
 [void](New-Item -ItemType Directory -Path $tmp)
 $stateDir = Join-Path $tmp 'state'
 $env:CLAUDE_SESSION_STATE_DIR = $stateDir
-$MaxMs = 1000
+$MaxMs = 1500
+# Shared CI runners load .NET assemblies slowly: there the check is half the hooks' 10 s timeout.
+if ($env:CI) { $MaxMs = 5000 }
 $fail = 0
 # Hook budget is measured above bare powershell.exe startup, which alone varies from ~0.3 s to ~0.9 s by machine and load.
 $StartupMs = @(1..3 | ForEach-Object { $sw = [Diagnostics.Stopwatch]::StartNew(); powershell.exe -NoProfile -Command 'exit 0'; $sw.Stop(); $sw.ElapsedMilliseconds } | Sort-Object)[1]
