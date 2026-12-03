@@ -139,12 +139,12 @@ These hooks came out of a four-week trial of Claude Code settings on one Windows
 
 | Period | Dates | `autoCompactWindow` (Opus 5.5) | State hooks |
 |---|---|---|---|
-| P0 baseline | 2026-11-01 to 11-08 | 600K | off |
+| P0 baseline | 2026-11-01 to 11-08 | 600K | off (installed late on 11-08) |
 | P2 week 1 | 2026-11-09 to 11-15 | 300K | on |
 | P2 week 2 | 2026-11-16 to 11-22 | 300K | on |
 | P2 weeks 3–4 | 2026-11-23 to 12-03 | 300K | on |
 
-The hooks went live on 2026-11-08 and 11-09, and the window changed on 2026-11-09.
+The hooks went live on 2026-11-08 and 11-09, and the window changed on 2026-11-09. P1 was the two-day build and test of the hooks themselves, so it is left out.
 
 **Method.** A read-only script parsed the local Claude Code transcripts. It counted each API request once and measured context per call as input plus cache-creation plus cache-read tokens. It counted a compaction for each `compact_boundary` entry. Context figures cover each session's main thread, not subagents. Only Opus 5.5 sessions are in the table. Only aggregates are published here.
 
