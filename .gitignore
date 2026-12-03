@@ -1,0 +1,13 @@
+# secrets
+.env
+.env.*
+!.env.example
+secrets.h
+*.age
+# hook output, if pointed here by CLAUDE_SESSION_STATE_DIR
+session-state/
+tmp/
+# local workspace notes (root only): the repo is public, these stay on disk
+/CLAUDE.md
+/STATUS.md
+/DECISIONS.md

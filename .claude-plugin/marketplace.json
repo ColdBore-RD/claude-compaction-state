@@ -1,0 +1,15 @@
+{
+  "name": "claude-compaction-state",
+  "description": "Compaction State: keep the plan and pending asks across Claude Code compactions, by Cold Bore R&D.",
+  "owner": {
+    "name": "Cold Bore R&D",
+    "url": "https://github.com/ColdBore-RD"
+  },
+  "plugins": [
+    {
+      "name": "compaction-state",
+      "source": "./",
+      "description": "Saves the task list, latest asks and open questions just before Claude Code compacts a session, and puts them back into context right after."
+    }
+  ]
+}

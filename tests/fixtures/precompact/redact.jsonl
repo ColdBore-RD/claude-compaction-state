@@ -1,0 +1,2 @@
+{"parentUuid":null,"isSidechain":false,"type":"user","message":{"role":"user","content":"Use token __FAKE_GH__ and key __FAKE_ANT__ for the deploy."},"isMeta":false,"uuid":"u1","timestamp":"2026-11-08T08:00:00Z","cwd":"C:\\work\\deploy","sessionId":"fx-redact","gitBranch":"main"}
+{"parentUuid":"u1","isSidechain":false,"type":"user","message":{"role":"user","content":"Header was Authorization: Bearer __FAKE_BEARER__ and password=__FAKE_PW__ ok"},"isMeta":false,"uuid":"u2","timestamp":"2026-11-08T08:01:00Z","cwd":"C:\\work\\deploy","sessionId":"fx-redact","gitBranch":"main"}

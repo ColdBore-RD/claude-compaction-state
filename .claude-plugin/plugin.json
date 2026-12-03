@@ -1,0 +1,14 @@
+{
+  "name": "compaction-state",
+  "displayName": "Compaction State",
+  "version": "1.0.0",
+  "description": "Saves the task list, latest asks and open questions just before Claude Code compacts a session, and puts them back into context right after.",
+  "author": {
+    "name": "Cold Bore R&D",
+    "url": "https://github.com/ColdBore-RD"
+  },
+  "homepage": "https://github.com/ColdBore-RD/claude-compaction-state",
+  "repository": "https://github.com/ColdBore-RD/claude-compaction-state",
+  "license": "MIT",
+  "keywords": ["hooks", "compaction", "context", "precompact", "session-state"]
+}
