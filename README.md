@@ -186,6 +186,8 @@ xychart-beta
 - **The window isn't a hard cap.** Between 7 and 29 Opus sessions per period still peaked above 300K, the highest at 774K, because compaction waits for the end of a turn.
 - **The state hooks are the lasting win.** They ran every time with no failures. In the one scored sample, the restored session picked up exactly where it left off. They stay on whatever the window size.
 
+The longer write-up is at [coldborerd.com/log/compaction-state](https://coldborerd.com/log/compaction-state/).
+
 ## Limits
 
 - **One hand-scored quality sample.** One compaction was scored against a written checkpoint, and one gate test was run. That is evidence the restore works, not a measured quality rate.
